@@ -113,10 +113,14 @@ h1 {
   bottom: 0;
   left: 0;
   width: 100%;
+
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  padding: 0 5vw 2vh;
+  max-height: 100dvh;
+
+  padding: 0 clamp(10px, 5vw, 60px) 2vh;
+
   box-sizing: border-box;
   pointer-events: none;
 }
@@ -133,15 +137,18 @@ h1 {
 
 /* 1em = 10px at full size; everything below is in em so each plant scales as one piece */
 .plant {
-  --t: 6s; /* sway duration */
-  --d: 0s; /* phase offset so the three don't move in lockstep */
-  --s: 1; /* size */
-  font-size: clamp(3px, min(0.75vh, 1.1vw), 6px);
+  --t: 6s;
+  --d: 0s;
+  --s: 1;
+
+  font-size: clamp(4px, min(1vw, 1.5vh), 10px);
+
   position: relative;
   flex: none;
   width: 30em;
   height: 52em;
   margin: 0 -1em;
+
   scale: var(--s);
   transform-origin: 50% calc(100% - 1.5em);
   animation: sway var(--t) ease-in-out var(--d) infinite alternate;
@@ -587,4 +594,18 @@ body.rotated .container {
   font-weight: bold;
   border-radius: 12px;
   cursor: pointer;
+}
+
+/* Landscape phones */
+@media (orientation: landscape) {
+  .plant {
+    font-size: clamp(3px, 1.2vh, 7px);
+  }
+}
+
+/* Portrait phones */
+@media (orientation: portrait) {
+  .plant {
+    font-size: clamp(4px, 1vw, 8px);
+  }
 }
